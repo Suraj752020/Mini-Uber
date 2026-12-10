@@ -24,7 +24,7 @@ import com.example.projectandroid.ui.theme.ProjectAndroidTheme
 import kotlinx.coroutines.delay
 
 @Composable
-fun LoginScreen(onLoginClick: () -> Unit) {
+fun LoginScreen(onLoginClick: () -> Unit, onSignUpClick: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var isLoading by remember { mutableStateOf(false) }
@@ -140,8 +140,26 @@ fun LoginScreen(onLoginClick: () -> Unit) {
                 
                 Spacer(modifier = Modifier.height(32.dp))
                 
+                var errorMessage by remember { mutableStateOf<String?>(null) }
+                
+                if (errorMessage != null) {
+                    Text(
+                        text = errorMessage!!,
+                        color = Color.Red,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(bottom = 8.dp)
+                    )
+                }
+
                 Button(
-                    onClick = { isLoading = true },
+                    onClick = { 
+                        if (email.trim() == "suraj752020@gmail.com" && password == "123456789") {
+                            errorMessage = null
+                            isLoading = true
+                        } else {
+                            errorMessage = "Invalid email or password"
+                        }
+                    },
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),
@@ -153,7 +171,7 @@ fun LoginScreen(onLoginClick: () -> Unit) {
                 
                 Spacer(modifier = Modifier.height(24.dp))
                 
-                TextButton(onClick = { }) {
+                TextButton(onClick = onSignUpClick) {
                     Text("Don't have an account? Sign Up", color = Color.Gray)
                 }
             }
@@ -165,6 +183,6 @@ fun LoginScreen(onLoginClick: () -> Unit) {
 @Composable
 fun LoginScreenPreview() {
     ProjectAndroidTheme {
-        LoginScreen(onLoginClick = {})
+        LoginScreen(onLoginClick = {}, onSignUpClick = {})
     }
 }
